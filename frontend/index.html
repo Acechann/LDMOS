@@ -1,0 +1,151 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>基于异构图变换器的LDMOS器件击穿电压退化率预测</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-glow glow-a"></div>
+    <div class="page-glow glow-b"></div>
+
+    <main class="page">
+      <header class="hero">
+        <div class="title-badge">LDMOS Radiation Reliability Platform</div>
+        <h1 class="system-title">基于异构图变换器的LDMOS器件击穿电压退化率预测</h1>
+        <p class="system-subtitle">融合结构参数、辐射效应与智能优化搜索，快速筛选器件关键参数组合。</p>
+      </header>
+
+      <div class="workspace">
+        <section class="panel options-panel">
+          <div class="panel-heading">
+            <span class="heading-mark"></span>
+            <div>
+              <h2>预测参数设置</h2>
+              <p>以 ratio（击穿电压退化率）最小化为目标，设置结构参数搜索范围后返回最优候选组合。</p>
+            </div>
+          </div>
+
+          <form id="optimize-form" class="form">
+            <div class="form-block">
+              <h3>预测目标</h3>
+              <div class="row">
+                <label>
+                  输出指标
+                  <input value="ratio（击穿电压退化率）" disabled />
+                </label>
+                <label>
+                  优化策略
+                  <input value="最小化" disabled />
+                </label>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <h3>输入参数范围</h3>
+              <div id="parameter-ranges" class="range-list"></div>
+            </div>
+
+            <div class="form-block compact">
+              <h3>运行设置</h3>
+              <div class="row">
+                <label>
+                  种群规模
+                  <input name="populationSize" type="number" min="2" max="500" value="40" />
+                </label>
+                <label>
+                  迭代次数
+                  <input name="generations" type="number" min="1" max="1000" value="50" />
+                </label>
+                <label>
+                  输出数量
+                  <input name="topK" type="number" min="1" max="50" value="5" />
+                </label>
+              </div>
+              <input name="crossoverRate" type="hidden" value="0.8" />
+              <input name="mutationRate" type="hidden" value="0.15" />
+            </div>
+
+            <button id="run-button" class="run-button" type="submit">
+              <span>开始运行</span>
+            </button>
+          </form>
+        </section>
+
+        <section class="panel project-panel">
+          <div class="panel-heading">
+            <span class="heading-mark accent"></span>
+            <div>
+              <h2>项目介绍</h2>
+              <p>面向抗辐射功率器件设计的预测与辅助优化工具。</p>
+            </div>
+          </div>
+
+          <div class="image-shell">
+            <img class="project-image" src="/assets/ldmos-structure.png" alt="LDMOS器件结构示意图" />
+          </div>
+
+          <div class="metric-strip">
+            <div>
+              <strong>5</strong>
+              <span>结构参数</span>
+            </div>
+            <div>
+              <strong>GA</strong>
+              <span>搜索优化</span>
+            </div>
+            <div>
+              <strong>HGT</strong>
+              <span>预测模型</span>
+            </div>
+          </div>
+
+          <div class="intro-box">
+            <h3>研究对象</h3>
+            <p>
+              本项目面向 LDMOS 功率器件在总剂量辐射环境下的可靠性评估，围绕栅长、栅氧厚度、漂移区掺杂浓度、场氧长度和场氧厚度等关键结构参数，建立击穿电压退化率预测模型。
+            </p>
+          </div>
+
+          <div class="intro-box">
+            <h3>模型方法</h3>
+            <p>
+              系统采用物理感知异构图变换器，将器件结构参数组织为物理节点，并通过虚拟中心节点聚合全局信息。模型输出单一预测参数：击穿电压退化率，用于辅助器件抗辐射结构设计与参数优化。
+            </p>
+          </div>
+
+          <div class="intro-box significance-box">
+            <h3>项目意义</h3>
+            <p>
+              LDMOS 是航天电源与雷达模块中的关键功率器件，极端辐射会导致击穿电压退化并影响长期可靠性。本系统结合智能预测模型与遗传算法，快速筛选低退化率参数方案，为抗辐射加固设计提供辅助。
+            </p>
+          </div>
+
+          <div class="history-box">
+            <div class="history-header">
+              <div>
+                <h3>历史记录</h3>
+                <p>最近五次成功运行结果</p>
+              </div>
+            </div>
+            <div id="history-list" class="history-list"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="result-modal" class="modal" hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+          <h2 id="modal-title">运行结果</h2>
+          <button class="close-button" type="button" data-close-modal>关闭</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </section>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
